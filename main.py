@@ -46,8 +46,8 @@ if __name__ == "__main__":
 
         # If the model decides to call tools, execute them and return results
         tool_calls = getattr(ai_message, "tool_calls", None) or []
-        if len(tool_calls) > 0:
-            messages.append(ai_message)
+        if len(tool_calls) > 0: ## checking if there is tool call then we run loop for action else we print aimessage
+            messages.append(ai_message) ##chat history
             for tool_call in tool_calls:
                 # tool_call is typically a dict with keys: id, type, name, args
                 tool_name = tool_call.get("name")
